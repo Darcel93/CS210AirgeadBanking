@@ -1,0 +1,126 @@
+================================================================
+Airgead Banking Investment Calculator - Pseudocode
+Author: Darcel Sanders
+Course: CS 210 - Project Two
+================================================================
+
+The program uses two classes:
+  - DataInput: displays the input screen and validates user entries
+  - InvestmentCalculator: performs the compound interest math and
+    prints the two reports
+main() is a small driver that creates objects of these classes.
+
+----------------------------------------------------------------
+MAIN PROGRAM
+----------------------------------------------------------------
+START
+Set keepRunning to true
+WHILE keepRunning is true
+    Create a DataInput object named input
+    Call input.collectInput to gather the user's values
+    Create an InvestmentCalculator object named calculator using the values from input
+    Call calculator.displayReportWithoutDeposits
+    Call calculator.displayReportWithDeposits
+    Ask the user if they want to test different values
+    Read the user's answer
+    IF the answer is not yes
+        Set keepRunning to false
+    END IF
+END WHILE
+Display a goodbye message
+END
+
+----------------------------------------------------------------
+CLASS DataInput - collectInput
+----------------------------------------------------------------
+Display the Data Input screen header
+Call getValidDouble with the prompt "Initial Investment Amount" and store the result in m_initialInvestment
+Call getValidDouble with the prompt "Monthly Deposit" and store the result in m_monthlyDeposit
+Call getValidDouble with the prompt "Annual Interest" and store the result in m_annualInterestRate
+Call getValidInt with the prompt "Number of years" and store the result in m_numberOfYears
+Display "Press Enter to continue"
+Wait for the user to press Enter
+
+----------------------------------------------------------------
+CLASS DataInput - getValidDouble (t_prompt)
+----------------------------------------------------------------
+Set isValid to false
+WHILE isValid is false
+    Display t_prompt
+    Read the user's entry as text
+    TRY
+        Convert the text to a real number
+        IF the number is negative
+            Display an error message asking for a positive number
+        ELSE
+            Set isValid to true
+        END IF
+    CATCH conversion error
+        Display an error message asking for a valid number
+    END TRY
+END WHILE
+Return the number
+
+----------------------------------------------------------------
+CLASS DataInput - getValidInt (t_prompt)
+----------------------------------------------------------------
+Set isValid to false
+WHILE isValid is false
+    Display t_prompt
+    Read the user's entry as text
+    TRY
+        Convert the text to a whole number
+        IF the number is zero or less
+            Display an error message asking for a number greater than zero
+        ELSE
+            Set isValid to true
+        END IF
+    CATCH conversion error
+        Display an error message asking for a valid whole number
+    END TRY
+END WHILE
+Return the number
+
+----------------------------------------------------------------
+CLASS InvestmentCalculator - Constructor
+----------------------------------------------------------------
+Store t_initialInvestment in m_initialInvestment
+Store t_monthlyDeposit in m_monthlyDeposit
+Store t_annualInterestRate in m_annualInterestRate
+Store t_numberOfYears in m_numberOfYears
+
+----------------------------------------------------------------
+CLASS InvestmentCalculator - displayReport (t_useMonthlyDeposit)
+----------------------------------------------------------------
+IF t_useMonthlyDeposit is true
+    Set monthlyDeposit to m_monthlyDeposit
+ELSE
+    Set monthlyDeposit to zero
+END IF
+Set monthlyRate to m_annualInterestRate divided by 100 divided by 12
+Set balance to m_initialInvestment
+Set yearlyInterest to zero
+Set totalMonths to m_numberOfYears multiplied by 12
+FOR month from 1 to totalMonths
+    Set total to balance plus monthlyDeposit
+    Set monthlyInterest to total multiplied by monthlyRate
+    Set balance to total plus monthlyInterest
+    Add monthlyInterest to yearlyInterest
+    IF month is a multiple of 12
+        Set year to month divided by 12
+        Display year, balance, and yearlyInterest as one report row
+        Set yearlyInterest to zero
+    END IF
+END FOR
+
+----------------------------------------------------------------
+CLASS InvestmentCalculator - displayReportWithoutDeposits
+----------------------------------------------------------------
+Print the header "Balance and Interest Without Additional Monthly Deposits"
+Call displayReport with false
+
+----------------------------------------------------------------
+CLASS InvestmentCalculator - displayReportWithDeposits
+----------------------------------------------------------------
+Print the header "Balance and Interest With Additional Monthly Deposits"
+Call displayReport with true
